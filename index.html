@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIツール課金 棚卸しボード</title>
+<meta name="description" content="契約中のAIツールの月額・更新日・利用回数・公開本数を記録し、公開1本あたりのツール代と、残す／止める／無料枠へ戻す判断材料を一覧できる無料Webアプリ。データはブラウザ内だけに保存されます。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>AIツール課金 棚卸しボード</h1>
+  <p class="lead">契約中のAIツールを並べて、月額換算・更新日・「公開1本あたりのツール代」で見直すためのボードです。</p>
+  <p class="note-box">データはこのブラウザの中だけに保存され、サーバーには送信されません。アカウント登録・課金はありません。<br>
+  このボードは判断材料をそろえるための記録用です。解約手続きの代行や、経費になるかどうかの税務判定はしません。更新日は自動取得できないため、契約画面で確認して手入力してください。</p>
+</header>
+
+<main>
+  <section aria-labelledby="summary-h">
+    <h2 id="summary-h">全体のまとめ</h2>
+    <div class="cards">
+      <div class="card"><span>登録ツール</span><strong id="sumCount">0件</strong></div>
+      <div class="card"><span>月額換算の合計</span><strong id="sumMonthly">0円</strong></div>
+      <div class="card"><span>年額換算の合計</span><strong id="sumYearly">0円</strong></div>
+      <div class="card"><span>今月の公開・納品</span><strong id="sumPublished">0本</strong></div>
+      <div class="card"><span>公開1本あたりツール代</span><strong id="sumPerPiece">—</strong></div>
+      <div class="card"><span>更新が30日以内</span><strong id="sumSoon">0件</strong></div>
+    </div>
+    <p class="small">「公開1本あたりツール代」は、月額換算の合計を今月の公開・納品本数の合計で割った目安です。1つのツールで複数の成果物を作る場合など、割り方は人によって違うため、数字だけで残す／止めるを決めず、下の判断材料とあわせて見てください。</p>
+    <p id="decisionSummary" class="distance"></p>
+  </section>
+
+  <section aria-labelledby="form-h">
+    <h2 id="form-h">ツールを登録する</h2>
+    <form id="toolForm">
+      <input type="hidden" id="fId">
+      <label>ツール名 <input type="text" id="fName" maxlength="80" required placeholder="例：文章AI（有料プラン）"></label>
+      <label>支払い区分
+        <select id="fCycle">
+          <option value="monthly">月額</option>
+          <option value="yearly">年額</option>
+        </select>
+      </label>
+      <label>金額（円） <input type="number" id="fAmount" min="0" step="1" inputmode="numeric" required placeholder="例：3000"></label>
+      <label>次回更新日 <input type="date" id="fRenewal"></label>
+      <label>契約した場所
+        <select id="fPlace">
+          <option>公式サイト</option>
+          <option>App Store</option>
+          <option>Google Play</option>
+          <option>その他</option>
+          <option>未確認</option>
+        </select>
+      </label>
+      <label>今月使った回数 <input type="number" id="fUses" min="0" step="1" inputmode="numeric" value="0"></label>
+      <label>今月、そのツールで公開・納品できた本数 <input type="number" id="fPublished" min="0" step="1" inputmode="numeric" value="0"></label>
+      <label>無料代替（無料枠や別の無料ツールで足りるか）
+        <select id="fFreeAlt">
+          <option value="unknown">未確認</option>
+          <option value="yes">あり（無料で足りそう）</option>
+          <option value="no">なし（有料でないと困る）</option>
+        </select>
+      </label>
+      <label>判断
+        <select id="fDecision">
+          <option value="undecided">未判断</option>
+          <option value="keep">残す</option>
+          <option value="stop">止める</option>
+          <option value="free">無料枠へ戻す</option>
+        </select>
+      </label>
+      <label>メモ <input type="text" id="fMemo" maxlength="160" placeholder="例：記事の下書きに使用。更新前に利用回数を確認する"></label>
+      <div class="row">
+        <button type="submit" id="saveBtn">登録する</button>
+        <button type="button" id="cancelEditBtn" hidden>編集をやめる</button>
+      </div>
+    </form>
+  </section>
+
+  <section aria-labelledby="list-h">
+    <h2 id="list-h">棚卸し一覧</h2>
+    <div class="row wrap">
+      <label class="inline">表示
+        <select id="filterDecision">
+          <option value="all">すべて</option>
+          <option value="undecided">未判断だけ</option>
+          <option value="keep">残すだけ</option>
+          <option value="stop">止めるだけ</option>
+          <option value="free">無料枠へ戻すだけ</option>
+        </select>
+      </label>
+      <label class="inline">並び順
+        <select id="sortBy">
+          <option value="renewal">更新日が近い順</option>
+          <option value="monthly">月額換算が高い順</option>
+          <option value="perPiece">公開1本あたりが高い順</option>
+        </select>
+      </label>
+    </div>
+    <ul id="toolList" class="entries"></ul>
+    <p id="emptyText" class="small">まだ登録がありません。上のフォームから1件入れるか、下の「サンプルを入れて試す」を押してください。</p>
+    <p class="small">判断材料ヒントは、利用回数・公開本数・無料代替の入力から材料を並べたものです。「止めるべき」という判定ではありません。更新日が過ぎたものは、次回更新日を契約画面で確認して直してください。</p>
+  </section>
+
+  <section aria-labelledby="export-h">
+    <h2 id="export-h">書き出し・バックアップ</h2>
+    <div class="row wrap">
+      <button type="button" id="csvBtn">CSV書き出し（棚卸し一覧）</button>
+      <button type="button" id="jsonBtn">JSON書き出し（バックアップ）</button>
+      <label class="file-btn">JSON読み込み<input type="file" id="jsonFile" accept="application/json,.json" hidden></label>
+      <button type="button" id="sampleBtn">サンプルを入れて試す</button>
+      <button type="button" id="clearBtn" class="danger">全データを消す</button>
+    </div>
+    <p class="small">CSVはExcelやスプレッドシートで開けます。ブラウザのデータを消すと記録も消えるため、ときどきJSON書き出しでバックアップしてください。月が替わったら、利用回数と公開本数を今月の数字に直して見直すのがおすすめです。</p>
+    <p id="statusText" role="status" class="small"></p>
+  </section>
+</main>
+
+<footer>
+  <h2>作った人の記録</h2>
+  <p>このツールは、なるべくお金をかけずに副業を仕組み化する実践記録の一環として無料公開しています。ツール代の見直し方や、AIを使った副業の記録はnoteに書いています。</p>
+  <ul class="plain">
+    <li><a href="https://note.com/normal_worker229" target="_blank" rel="noopener">ただの社会人のnoteプロフィール</a></li>
+  </ul>
+  <p class="small">本アプリは現状のまま提供され、データの消失や契約・解約に関する結果について保証しません。入力データは利用者のブラウザ内にのみ保存されます。</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

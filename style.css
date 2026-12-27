@@ -1,0 +1,37 @@
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;background:#faf7f2;color:#2b2620;line-height:1.6}
+header,main,footer{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:.4em 0}
+h2{font-size:1.15rem;margin:1.4em 0 .6em;border-bottom:2px solid #e5d9c8;padding-bottom:.3em}
+.lead{color:#5a5044}
+.note-box{background:#fff;border:1px solid #e5d9c8;border-radius:10px;padding:12px;font-size:.9rem}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.card{background:#fff;border:1px solid #e5d9c8;border-radius:10px;padding:12px;text-align:center}
+.card span{display:block;font-size:.8rem;color:#7a6f5f}
+.card strong{font-size:1.15rem}
+.distance{background:#eef6ee;border:1px solid #cfe3cf;border-radius:10px;padding:12px}
+.small{font-size:.85rem;color:#6b6052}
+label{display:block;margin:.6em 0;font-size:.95rem}
+label.inline{display:inline-block;margin:0}
+label.inline select{width:auto;display:inline-block;margin-left:6px}
+input,select{width:100%;padding:10px;border:1px solid #cfc2ae;border-radius:8px;background:#fff;font-size:1rem;margin-top:4px}
+button,.file-btn{display:inline-block;padding:10px 16px;border:1px solid #8a7a5f;border-radius:8px;background:#fff8ec;color:#2b2620;font-size:1rem;cursor:pointer}
+button[type=submit]{background:#3d6b4f;color:#fff;border-color:#3d6b4f}
+button.danger{color:#a33;border-color:#d9a}
+.row{display:flex;gap:10px;margin-top:10px;align-items:center}
+.row.wrap{flex-wrap:wrap}
+ul.plain{padding-left:1.2em}
+ul.entries{list-style:none;padding:0}
+ul.entries li{background:#fff;border:1px solid #e5d9c8;border-radius:10px;padding:10px 12px;margin:8px 0}
+.entry-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tool-name{font-weight:bold}
+.badge{display:inline-block;padding:1px 8px;border-radius:999px;font-size:.8rem;border:1px solid #cfc2ae;background:#faf7f2}
+.badge.keep{background:#eef6ee;border-color:#b9d6b9}
+.badge.stop{background:#fdeeec;border-color:#e3b3ab}
+.badge.free{background:#eef2f8;border-color:#b3c4de}
+.badge.soon{background:#fff4d6;border-color:#e0c97a}
+.badge.overdue{background:#fdeeec;border-color:#e3b3ab;color:#a33}
+.entry-actions button{padding:4px 10px;font-size:.85rem;margin-left:6px}
+.hint{background:#faf7f2;border:1px dashed #cfc2ae;border-radius:8px;padding:8px 10px;font-size:.88rem;margin-top:8px}
+a{color:#2f5d8a}
+@media(max-width:520px){.cards{grid-template-columns:repeat(2,1fr)}}
